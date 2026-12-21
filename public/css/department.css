@@ -1,0 +1,363 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f5f5f5;
+	color: #333;
+	line-height: 1.6;
+}
+
+.container-fluid {
+	margin: 0 auto;
+	padding: 20px;
+}
+
+header {
+	background: linear-gradient(135deg, #1e3c72, #2a5298);
+	color: white;
+	padding: 15px 0;
+	margin-bottom: 30px;
+}
+
+.header-content {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.logo {
+	font-size: 1.5em;
+	font-weight: bold;
+}
+
+.breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	list-style: none;
+	padding: 10px 0;
+	background: #f8f9fa;
+	border-radius: 4px;
+	margin-bottom: 20px;
+}
+
+.breadcrumb li {
+	margin-right: 10px;
+}
+
+.breadcrumb a {
+	color: #2a5298;
+	text-decoration: none;
+}
+
+.breadcrumb .active {
+	color: #666;
+}
+
+.structure-nav {
+	background: white;
+	padding: 20px;
+	border-radius: 8px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	margin-bottom: 20px;
+}
+
+.structure-list {
+	list-style-type: none;
+	padding-left: 0;
+}
+
+.structure-item {
+	padding: 8px 11px;
+	margin-bottom: 4px;
+	background: #f8f9fa;
+	border-left: 4px solid #2a5298;
+	border-radius: 0 4px 4px 0;
+}
+
+.structure-link {
+	display: block;
+	color: #333;
+	text-decoration: none;
+	transition: all 0.3s ease;
+}
+
+.structure-link:hover {
+	background: #e3f2fd;
+	color: #2a5298;
+	transform: translateX(5px);
+}
+
+/* Таблица контактов */
+.contacts-table {
+	width: 100%;
+	border-collapse: collapse;
+	background: white;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	margin-top: 10px;
+}
+
+.contacts-table th,
+.contacts-table td {
+	padding: 12px 15px;
+	text-align: left;
+	border-bottom: 1px solid #eee;
+}
+
+.contacts-table th {
+	background: #f8f9fa;
+	font-weight: bold;
+}
+
+.contacts-table tbody tr:hover {
+	background-color: #f8f9fa;
+}
+
+.contacts-section {
+	margin-top: 30px;
+}
+
+.btn {
+	display: inline-block;
+	padding: 12px 24px;
+	background: #2a5298;
+	color: white;
+	text-decoration: none;
+	border-radius: 4px;
+	font-weight: bold;
+	transition: background 0.3s;
+	text-align: center;
+}
+
+.btn:hover {
+	background: #1e3c72;
+}
+
+.login-link {
+	background: #4CAF50;
+}
+
+.login-link:hover {
+	background: #388E3C;
+}
+
+nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            align-items: center; /* Вертикальное выравнивание пунктов меню */
+            margin: 0;
+            padding: 0;
+        }
+
+nav a {
+	color: white;
+	text-decoration: none;
+	padding: 5px 10px;
+	border-radius: 4px;
+	transition: background 0.3s;
+}
+
+nav a:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+/* Модальное окно */
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 1000;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.show {
+	display: block !important;
+}
+
+.modal-content {
+	background-color: white;
+	margin: 5% auto;
+	padding: 0;
+	border-radius: 8px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+	max-width: 90%;
+	max-height: 90vh;
+	overflow: hidden;
+}
+
+.modal-header {
+	padding: 15px 20px;
+	border-bottom: 1px solid #eaeaea;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.modal-header h3 {
+	margin: 0;
+	color: #1e3c72;
+}
+
+.close-btn {
+	font-size: 28px;
+	font-weight: bold;
+	cursor: pointer;
+	color: #666;
+}
+
+.close-btn:hover {
+	color: #333;
+}
+
+.modal-body {
+	padding: 20px;
+	max-height: calc(90vh - 120px);
+	overflow-y: auto;
+	flex: 1;
+}
+
+/* Сообщения об ошибках и загрузке */
+.error {
+	color: #dc3545;
+	font-style: italic;
+	padding: 10px;
+	background: #f8d7da;
+	border-radius: 4px;
+	text-align: center;
+}
+
+.loading {
+	text-align: center;
+	padding: 20px;
+	color: #666;
+	font-style: italic;
+}
+
+/* Подсветка строки в таблице */
+.highlighted-row {
+	background-color: #fff3cd;
+	border-left: 4px solid #ffc107;
+	animation: highlight-pulse 2s ease-in-out;
+}
+
+@keyframes highlight-pulse {
+	0% { background-color: #fff3cd; }
+	50% { background-color: #ffeb9c; }
+	100% { background-color: #fff3cd; }
+}
+
+footer {
+	text-align: center;
+	padding: 20px 0;
+	color: #666;
+	font-size: 0.9em;
+	margin-top: 30px;
+	border-top: 1px solid #ddd;
+}
+
+/* Адаптивность для экранов шириной до 768px */
+@media (max-width: 768px) {
+	/* Шапка и логотип */
+	.header-content {
+		flex-direction: column;
+		gap: 15px;
+		text-align: center;
+		padding: 15px 10px; /* Уменьшаем отступы на мобильных */
+	}
+
+	.logo {
+		font-size: 1.3em; /* Немного уменьшаем размер логотипа */
+	}
+
+	/* Навигация */
+	nav ul {
+		justify-content: center;
+		flex-wrap: wrap; /* Позволяем пунктам меню переноситься на новую строку */
+		gap: 8px; /* Добавляем отступы между пунктами */
+	}
+
+	nav a {
+		padding: 8px 12px; /* Уменьшаем внутренние отступы для ссылок */
+			font-size: 0.9em; /* Уменьшаем размер шрифта */
+	}
+
+	/* Хлебные крошки */
+	.breadcrumb {
+		justify-content: center; /* Центрируем хлебные крошки */
+		padding: 8px 0; /* Уменьшаем вертикальные отступы */
+		gap: 8px; /* Отступы между элементами хлебных крошек */
+	}
+
+	.breadcrumb li {
+		margin-right: 8px; /* Уменьшаем правый отступ */
+	}
+
+	/* Боковая навигация по структуре */
+	.structure-nav {
+		padding: 15px; /* Уменьшаем отступы внутри блока */
+	}
+
+	.structure-item {
+		padding: 6px 10px; /* Уменьшаем отступы в элементах списка */
+		font-size: 0.9em; /* Уменьшаем размер шрифта */
+	}
+
+	/* Модальное окно */
+	.modal-content {
+		max-width: 95%; /* Занимаем чуть больше ширины экрана */
+		margin: 2% auto; /* Уменьшаем внешние отступы сверху и снизу */
+	}
+
+	.modal-body {
+		padding: 10px; /* Уменьшаем отступы внутри тела модального окна */
+		max-height: calc(90vh - 100px); /* Корректируем максимальную высоту с учётом меньших отступов */
+	}
+
+	/* Таблица контактов */
+	.contacts-table {
+		font-size: 0.85em; /* Уменьшаем общий размер шрифта в таблице */
+		border-radius: 6px; /* Слегка уменьшаем скругление углов */
+	}
+
+	.contacts-table th,
+	.contacts-table td {
+		padding: 6px 8px; /* Уменьшаем отступы в ячейках таблицы */
+		white-space: nowrap; /* Предотвращаем перенос текста в ячейках */
+		overflow: hidden; /* Скрываем выходящий за границы текст */
+		text-overflow: ellipsis; /* Добавляем многоточие для обрезанного текста */
+	}
+
+	/* Кнопки */
+	.btn {
+		padding: 10px 20px; /* Уменьшаем отступы у кнопок */
+		font-size: 0.9em; /* Уменьшаем размер шрифта на кнопках */
+	}
+
+	/* Основной контейнер */
+	.container-fluid {
+		padding: 15px; /* Уменьшаем отступы основного контейнера */
+	}
+
+	/* Подвал */
+	footer {
+		padding: 15px 0; /* Уменьшаем отступы подвала */
+		font-size: 0.85em; /* Уменьшаем размер шрифта в подвале */
+	}
+
+	/* Дополнительные мелкие корректировки */
+	h3 {
+		font-size: 1.2em; /* Уменьшаем размер заголовков третьего уровня */
+	}
+}

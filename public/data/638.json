@@ -1,0 +1,26 @@
+{
+    "id": 638,
+    "name": "УП Интегралтехсервис",
+    "parent_id": 1,
+    "shortname": "",
+    "collapsed": false,
+    "children": [
+        {
+            "id": 639,
+            "name": "Директор",
+            "parent_id": 638,
+            "shortname": "",
+            "collapsed": false,
+            "children": [
+                {
+                    "id": 640,
+                    "name": "Интегралтехсервис",
+                    "parent_id": 639,
+                    "shortname": "",
+                    "collapsed": false,
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

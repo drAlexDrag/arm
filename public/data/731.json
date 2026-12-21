@@ -1,0 +1,26 @@
+{
+    "id": 731,
+    "name": "Профсоюзный комитет",
+    "parent_id": 1,
+    "shortname": "",
+    "collapsed": false,
+    "children": [
+        {
+            "id": 732,
+            "name": "Председатель профкома",
+            "parent_id": 731,
+            "shortname": "",
+            "collapsed": false,
+            "children": [
+                {
+                    "id": 733,
+                    "name": "Профсоюзный комитет",
+                    "parent_id": 732,
+                    "shortname": "",
+                    "collapsed": false,
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

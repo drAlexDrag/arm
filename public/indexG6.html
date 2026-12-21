@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Graph G6 + Visible Ports</title>
+    <style>
+        body { margin: 0; padding: 0; }
+        #mountNode {
+            border: 1px solid #ccc;
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="mountNode"></div>
+
+    <!-- Подключаем G6 через CDN -->
+    <script src="..//js/g6_g6.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                if (typeof G6 === 'undefined') {
+                    console.error('G6 не загрузился!');
+            return;
+        }
+
+        // ТЕСТОВЫЕ ДАННЫЕ С ЧЁТКО ОПРЕДЕЛЁННЫМИ ПОРТАМИ
+        const data = {
+            nodes: [
+                {
+                    id: 'node1',
+            type: 'rect',
+            label: 'Узел A',
+            x: 150,
+            y: 200,
+            size: [50, 100],
+            style: {
+                fill: '#C6E5FF',
+                stroke: '#5B8FF9',
+                radius: 5,
+                // ВКЛЮЧАЕМ ПОРТЫ
+                port: true,
+                // РАЗМЕР ПОРТОВ
+                portR: 8,
+                // СТИЛИ ПОРТОВ ПО УМОЛЧАНИЮ
+                portStyle: {
+                    fill: '#fff',
+            stroke: '#333',
+            lineWidth: 2
+        },
+        // РАЗМЕЩЕНИЕ ПОРТОВ
+        portPlacement: 'outline',
+        // МАССИВ ПОРТОВ
+        ports: (function() {
+            const ports = [];
+            const portCount = 10;
+            const step = 1 / (portCount + 1);
+
+            // 10 ПОРТОВ ВХОДА (ЛЕВАЯ СТОРОНА)
+            for (let i = 1; i <= portCount; i++) {
+                ports.push({
+                    id: `input-${i}`,
+            group: 'input-ports',
+            placement: [0, i * step], // [x, y] — левая сторона
+            style: {
+                fill: '#FF6B6B', // красный
+                stroke: '#C44D4D',
+                r: 6,
+                cursor: 'pointer'
+            }
+                });
+            }
+
+            // 10 ПОРТОВ ВЫХОДА (ПРАВАЯ СТОРОНА)
+            for (let i = 1; i <= portCount; i++) {
+                ports.push({
+            id: `output-${i}`,
+            group: 'output-ports',
+            placement: [1, i * step], // [x, y] — правая сторона
+            style: {
+                fill: '#4ECDC4', // бирюзовый
+                stroke: '#2AA198',
+                r: 6,
+                cursor: 'pointer'
+            }
+                });
+            }
+
+            return ports;
+        })()
+    }
+},
+{
+    id: 'node2',
+    type: 'rect',
+    label: 'Узел B',
+    x: 350,
+    y: 200,
+    size: [50, 100],
+    style: {
+        fill: '#C6E5FF',
+        stroke: '#5B8FF9',
+        radius: 5,
+        port: true,
+        portR: 8,
+        portStyle: {
+            fill: '#fff',
+            stroke: '#333',
+            lineWidth: 2
+        },
+        portPlacement: 'outline',
+        ports: (function() {
+            const ports = [];
+            const portCount = 10;
+            const step = 1 / (portCount + 1);
+
+            for (let i = 1; i <= portCount; i++) {
+                ports.push({
+            id: `input-${i}`,
+            group: 'input-ports',
+            placement: [0, i * step],
+            style: {
+                fill: '#FF6B6B',
+                stroke: '#C44D4D',
+                r: 6,
+                cursor: 'pointer'
+            }
+                });
+            }
+
+            for (let i = 1; i <= portCount; i++) {
+                ports.push({
+            id: `output-${i}`,
+            group: 'output-ports',
+            placement: [1, i * step],
+            style: {
+                fill: '#4ECDC4',
+                stroke: '#2AA198',
+                r: 6,
+                cursor: 'pointer'
+            }
+                });
+            }
+
+            return ports;
+        })()
+    }
+}
+],
+edges: [
+    // СОЕДИНЕНИЕ МЕЖДУ ПОРТАМИ
+    {
+        id: 'edge1',
+        source: 'node1',
+        target: 'node2',
+        style: {
+            stroke: '#e2e2e2',
+            lineWidth: 2,
+            endArrow: {
+                path: 'M 0,0 L 8,4 L 8,-4 Z',
+                fill: 'red'
+            }
+        },
+        sourcePort: 'output-1',  // ключ порта источника
+        targetPort: 'input-1'   // ключ порта назначения
+    }
+]
+};
+
+// ИНИЦИАЛИЗАЦИЯ ГРАФА
+const graph = new G6.Graph({
+    container: 'mountNode',
+    width: window.innerWidth,
+    height: window.innerHeight - 20,
+    modes: {
+        default: ['drag-canvas', 'zoom-canvas', 'drag-node', 'connect']
+    },
+    layout: {
+        type: 'force',
+        preventOverlap: true,
+        linkDistance: 250
+    },
+    defaultEdge: {
+        style: {
+            stroke: '#e2e2e2',
+            lineWidth: 2,
+            endArrow: true
+        }
+    }
+});
+
+// ЗАГРУЗКА ДАННЫХ
+graph.read(data);
+
+// ОБНОВЛЕНИЕ ПОСЛЕ ЗАГРУЗКИ
+setTimeout(() => {
+    graph.refresh();
+}, 100);
+
+// ОБРАБОТЧИК ИЗМЕНЕНИЯ РАЗМЕРА
+window.addEventListener('resize', () => {
+    graph.changeSize(window.innerWidth, window.innerHeight - 20);
+});
+} catch (error) {
+console.error('Ошибка инициализации графа:', error);
+}
+});
+</script>
+</body>
+</html>

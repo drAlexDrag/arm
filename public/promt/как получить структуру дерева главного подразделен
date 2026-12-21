@@ -1,0 +1,103 @@
+как получить структуру дерева главного подразделения с id=1 со всеми наследниками и наследниками наследников<?php
+// Get the tree array from DB
+
+$department = isset($_GET['department']) ? (int)$_GET['department'] : 1;
+// Готовим запрос с плейсхолдером для защиты от SQL‑инъекций
+$stmt = $pdo->prepare("SELECT name FROM structure WHERE id = ?");
+
+// Выполняем запрос, передавая параметр
+$stmt->execute([$department]);
+
+// Извлекаем имя департамента (возвращает строку или false, если не найдено)
+$departmentName = $stmt->fetchColumn();
+
+// Проверяем, найден ли департамент
+if ($departmentName !== false) {
+// echo "Название департамента: " . htmlspecialchars($departmentName);
+} else {
+echo "Департамент с ID $department не найден.";
+}
+$treeArray = $pdo->prepare("SELECT * FROM structure ORDER BY name");
+$treeArray->execute();
+$treeArray = $treeArray->fetchAll(PDO::FETCH_ASSOC);
+
+$outputTree = transformTree($treeArray, $department);
+
+// Output the response
+// echo json_encode($outputTree[0]);
+
+//save to file
+if ($department!=null){
+$myDatasetFile = "../data/".$department.".js";
+$myDatasetJson = "../data/".$department.".json";
+} else{
+$myDatasetFile = "../data/1.js";
+$myDatasetJson = "../data/1.json";
+}
+$stringdatajson = json_encode($outputTree[0]);
+
+$stringdata="var convertdata=".json_encode($outputTree[0]);
+
+file_put_contents($myDatasetFile, $stringdata);
+file_put_contents($myDatasetFile, "\n", FILE_APPEND | LOCK_EX);
+
+file_put_contents($myDatasetJson, $stringdatajson);
+file_put_contents($myDatasetJson, "\n", FILE_APPEND | LOCK_EX);
+
+/**
+* Transform the tree
+*
+* @param $treeArray
+* @param null $department
+* @return array
+*/
+function transformTree($treeArray, $department)
+{
+$output = [];
+
+// Read through all nodes of the tree
+foreach ($treeArray as $node) {
+
+
+if ($node['collapsed']==0) {
+$node['collapsed'] = false;
+} else {
+$node['collapsed'] = true;
+}
+
+
+// If the node parent is same as parent passed in argument
+if ($node['parent_id'] == $department) {
+
+// Get all the children for that node, using recursive method
+$children = transformTree($treeArray, $node['id']);
+$node['description'] = $node['name'];
+
+
+// If children are found, add it to the node children array
+if ($children) {
+$node['description'] = $node['name'];
+$node['children'] = $children;
+
+}
+
+// Add the main node with/without children to the main output
+$output[] = $node;
+
+// Remove the node from main array to avoid duplicate reading, speed up the process
+unset($node);
+}
+}
+return $output;
+}
+
+
+
+?> Таблица structure:
+Поле Тип данных Описание
+id INT AUTO_INCREMENT PRIMARY KEY Ключевое поле с автоинкрементом
+name VARCHAR(100) Название структурной единицы
+parent_id INT NULL FOREIGN KEY REFERENCES structure(id) ID родительской единицы (NULL для корневых)
+collapsed BOOLEAN Состояние структуры (true — свёрнута)
+shortname VARCHAR(50) Короткое имя подразделения
+visibility BOOLEAN Видимость подразделения в древовидной структуре
